@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.ejemplo.imc.BmiController"
+           styleClass="app-root"
+           prefWidth="1000.0"
+           prefHeight="780.0"
+           stylesheets="@../css/styles.css"
+           alignment="CENTER">
+
+    <children>
+        <ScrollPane fx:id="scrollRoot"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="scroll-root"
+                    focusTraversable="false">
+            <content>
+                <StackPane fx:id="pageContainer" alignment="CENTER" styleClass="scroll-content">
+                    <padding>
+                        <Insets top="28.0" right="24.0" bottom="28.0" left="24.0"/>
+                    </padding>
+                    <children>
+
+                        <VBox maxWidth="480.0"
+                              maxHeight="-Infinity"
+                              spacing="18.0"
+                              styleClass="card">
+                            <padding>
+                                <Insets top="30.0" right="30.0" bottom="28.0" left="30.0"/>
+                            </padding>
+                            <children>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="SALUD Y BIENESTAR" styleClass="eyebrow"/>
+                                        <Label text="Calculadora de IMC"
+                                               styleClass="app-title"
+                                               wrapText="true"/>
+                                        <Label text="Calcula tu Índice de Masa Corporal a partir de tu peso y estatura."
+                                               styleClass="app-subtitle"
+                                               wrapText="true"
+                                               maxWidth="Infinity"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="7.0">
+                                    <children>
+                                        <Label text="Peso (kg)" styleClass="field-label"/>
+                                        <TextField fx:id="weightField"
+                                                   promptText="Ej. 72.5"
+                                                   onAction="#handleCalculate"
+                                                   styleClass="input"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="7.0">
+                                    <children>
+                                        <Label text="Estatura" styleClass="field-label"/>
+                                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <TextField fx:id="heightField"
+                                                           promptText="Ej. 1.75"
+                                                           onAction="#handleCalculate"
+                                                           HBox.hgrow="ALWAYS"
+                                                           styleClass="input"/>
+                                                <ComboBox fx:id="heightUnitCombo"
+                                                          prefWidth="160.0"
+                                                          maxWidth="160.0"
+                                                          minWidth="140.0"
+                                                          visibleRowCount="2"
+                                                          styleClass="unit-combo"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <Label fx:id="errorLabel"
+                                       styleClass="error-label"
+                                       wrapText="true"
+                                       maxWidth="Infinity"
+                                       visible="false"
+                                       managed="false"/>
+
+                                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                    <children>
+                                        <Button text="Limpiar"
+                                                onAction="#handleClear"
+                                                styleClass="button-secondary"
+                                                cancelButton="true"/>
+                                        <Button text="Calcular IMC"
+                                                onAction="#handleCalculate"
+                                                styleClass="button-primary"
+                                                defaultButton="true"/>
+                                    </children>
+                                </HBox>
+
+                                <VBox fx:id="resultCard"
+                                      styleClass="result-card"
+                                      spacing="10.0"
+                                      visible="false"
+                                      managed="false">
+                                    <padding>
+                                        <Insets top="16.0" right="18.0" bottom="16.0" left="18.0"/>
+                                    </padding>
+                                    <children>
+                                        <Label text="TU IMC (kg/m²)" styleClass="result-eyebrow"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label fx:id="resultValueLabel"
+                                                       text="—"
+                                                       styleClass="result-value"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label fx:id="categoryLabel"
+                                                       text="Sin calcular"
+                                                       styleClass="badge"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="recommendationLabel"
+                                               styleClass="result-hint"
+                                               wrapText="true"
+                                               maxWidth="Infinity"/>
+                                    </children>
+                                </VBox>
+
+                                <Label text="Referencia OMS: bajo peso &lt; 18,5 · normal 18,5–24,9 · sobrepeso 25,0–29,9 · obesidad ≥ 30,0"
+                                       styleClass="reference"
+                                       wrapText="true"
+                                       maxWidth="Infinity"/>
+
+                                <Label text="Este cálculo es orientativo y no sustituye la valoración de un profesional de la salud."
+                                       styleClass="footnote"
+                                       wrapText="true"
+                                       maxWidth="Infinity"/>
+
+                            </children>
+                        </VBox>
+
+                    </children>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </children>
+</StackPane>

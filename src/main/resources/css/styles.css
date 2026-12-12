@@ -1,0 +1,356 @@
+/* =========================================================
+   Calculadora de IMC - Hoja de estilos
+   Paleta profesional: azul acero + superficies neutras
+   ========================================================= */
+
+.app-root {
+    /* Tokens de color (looked-up colors de JavaFX) */
+    -color-ink: #0f172a;
+    -color-ink-soft: #3f4f63;
+    -color-muted: #64748b;
+    -color-faint: #94a3b8;
+    -color-surface: #ffffff;
+    -color-surface-soft: #f8fafc;
+    -color-line: #d7e1ec;
+    -color-line-strong: #9fb3c8;
+    -color-primary: #1f4e8c;
+    -color-primary-hover: #173e70;
+    -color-primary-pressed: #112f55;
+    -color-focus: #2e6db4;
+    -color-danger: #b42318;
+    -color-danger-soft: #fef3f2;
+    -color-danger-line: #f3c7c2;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to bottom right, #eef3f8 0%, #dfe9f3 100%);
+}
+
+/* ---------- Contenedores ---------- */
+
+.scroll-root {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-root > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-root .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10px;
+}
+
+.scroll-root .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-root .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(31, 78, 140, 0.28);
+    -fx-background-radius: 8px;
+}
+
+.scroll-root .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: rgba(31, 78, 140, 0.45);
+}
+
+.scroll-root .scroll-bar .increment-button,
+.scroll-root .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+.card {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 18px;
+    -fx-border-color: rgba(15, 23, 42, 0.06);
+    -fx-border-width: 1px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.16), 30, 0.12, 0, 12);
+}
+
+/* ---------- Encabezado ---------- */
+
+.eyebrow {
+    -fx-text-fill: -color-primary;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.app-title {
+    -fx-text-fill: -color-ink;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: -color-muted;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Formulario ---------- */
+
+.field-label {
+    -fx-text-fill: -color-ink-soft;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.input {
+    -fx-background-color: -color-surface-soft;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -color-line;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 10px 12px;
+    -fx-text-fill: -color-ink;
+    -fx-prompt-text-fill: -color-faint;
+    -fx-font-size: 14px;
+}
+
+.input:hover {
+    -fx-border-color: -color-line-strong;
+}
+
+.input:focused {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-focus;
+    -fx-effect: dropshadow(gaussian, rgba(46, 109, 180, 0.20), 8, 0.10, 0, 0);
+}
+
+.input.input-error {
+    -fx-background-color: #fff7f6;
+    -fx-border-color: -color-danger;
+}
+
+.input.input-error:focused {
+    -fx-border-color: -color-danger;
+    -fx-effect: dropshadow(gaussian, rgba(180, 35, 24, 0.18), 8, 0.10, 0, 0);
+}
+
+.unit-combo {
+    -fx-background-color: -color-surface-soft;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -color-line;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 0;
+    -fx-pref-height: 41px;
+    -fx-cursor: hand;
+}
+
+.unit-combo:hover {
+    -fx-border-color: -color-line-strong;
+}
+
+.unit-combo:focused {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-focus;
+    -fx-effect: dropshadow(gaussian, rgba(46, 109, 180, 0.20), 8, 0.10, 0, 0);
+}
+
+.unit-combo > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-ink;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 10px;
+}
+
+.unit-combo > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10px 0 0;
+}
+
+.unit-combo > .arrow-button > .arrow {
+    -fx-background-color: -color-ink-soft;
+    -fx-padding: 3px;
+}
+
+/* Ventana desplegable del selector de unidades */
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d7e1ec;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 4px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 18, 0.10, 0, 8);
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 10px;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #eef4fb;
+    -fx-text-fill: #0f172a;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #1f4e8c;
+    -fx-text-fill: #ffffff;
+}
+
+/* ---------- Botones ---------- */
+
+.button-primary,
+.button-secondary {
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button-primary {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.button-primary:hover {
+    -fx-background-color: -color-primary-hover;
+}
+
+.button-primary:pressed {
+    -fx-background-color: -color-primary-pressed;
+}
+
+.button-primary:focused {
+    -fx-effect: dropshadow(gaussian, rgba(31, 78, 140, 0.35), 10, 0.18, 0, 0);
+}
+
+.button-secondary {
+    -fx-background-color: #edf2f9;
+    -fx-text-fill: -color-primary;
+    -fx-border-color: -color-line;
+    -fx-border-width: 1px;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #e3ebf5;
+    -fx-border-color: -color-line-strong;
+}
+
+.button-secondary:pressed {
+    -fx-background-color: #d7e2ef;
+}
+
+.button-secondary:focused {
+    -fx-border-color: -color-focus;
+    -fx-effect: dropshadow(gaussian, rgba(46, 109, 180, 0.18), 8, 0.10, 0, 0);
+}
+
+/* ---------- Mensajes de error ---------- */
+
+.error-label {
+    -fx-background-color: -color-danger-soft;
+    -fx-background-radius: 8px;
+    -fx-border-color: -color-danger-line;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-padding: 9px 12px;
+    -fx-text-fill: -color-danger;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tarjeta de resultado ---------- */
+
+.result-card {
+    -fx-background-color: -color-surface-soft;
+    -fx-background-radius: 12px;
+    -fx-border-color: -color-line;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.result-card.status-underweight {
+    -fx-background-color: #f3f7ff;
+    -fx-border-color: #c7d9f7;
+}
+
+.result-card.status-normal {
+    -fx-background-color: #f2fbf5;
+    -fx-border-color: #bfe5cd;
+}
+
+.result-card.status-overweight {
+    -fx-background-color: #fffaf1;
+    -fx-border-color: #f2d9b7;
+}
+
+.result-card.status-obese {
+    -fx-background-color: #fff5f4;
+    -fx-border-color: -color-danger-line;
+}
+
+.result-eyebrow {
+    -fx-text-fill: -color-muted;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.result-value {
+    -fx-text-fill: -color-ink;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.badge {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 999px;
+    -fx-padding: 6px 12px;
+    -fx-text-fill: #334155;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.badge.badge-underweight {
+    -fx-background-color: #e8f0fe;
+    -fx-text-fill: #1d4ed8;
+}
+
+.badge.badge-normal {
+    -fx-background-color: #e6f6ec;
+    -fx-text-fill: #15803d;
+}
+
+.badge.badge-overweight {
+    -fx-background-color: #fef3e2;
+    -fx-text-fill: #b45309;
+}
+
+.badge.badge-obese {
+    -fx-background-color: #fdeceb;
+    -fx-text-fill: #b42318;
+}
+
+.result-hint {
+    -fx-text-fill: -color-ink-soft;
+    -fx-font-size: 12.5px;
+}
+
+/* ---------- Notas ---------- */
+
+.reference {
+    -fx-text-fill: -color-muted;
+    -fx-font-size: 11.5px;
+}
+
+.footnote {
+    -fx-text-fill: -color-faint;
+    -fx-font-size: 11px;
+}
